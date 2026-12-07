@@ -28,6 +28,10 @@
         description = "A flake you can use to kickstart a lean4 project";
       };
 
+      webpage = {
+        path = ./templates/webpage;
+      };
+
       qemuvm = {
         path = ./templates/qemuvm;
         description = "A flake you can use to kickstart a qemu project";
