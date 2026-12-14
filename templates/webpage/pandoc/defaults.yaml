@@ -1,0 +1,14 @@
+from: markdown
+to: html5
+standalone: true
+template: pandoc/page.html
+filters:
+  - pandoc/boxes.lua
+table-of-contents: true
+toc-depth: 2
+html-math-method:
+  method: mathjax
+  url: https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js
+highlight-style: monochrome
+metadata:
+  lang: en

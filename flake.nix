@@ -30,6 +30,7 @@
 
       webpage = {
         path = ./templates/webpage;
+        description = "A Markdown notes site with Pandoc, math, and interactive figures";
       };
 
       qemuvm = {

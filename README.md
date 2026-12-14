@@ -13,6 +13,7 @@ Nix flake templates for starting development projects.
 | [`lean`](templates/lean) | A Lean 4 development environment. |
 | [`python`](templates/python) | A Python package with development tools and checks. |
 | [`qemuvm`](templates/qemuvm) | A QEMU-based NixOS virtual machine. |
+| [`webpage`](templates/webpage) | A Markdown notes site with math, content boxes, and interactive figures. |
 
 ## Usage
 

@@ -1,0 +1,16 @@
+# Choose and save a new port once; normal server starts leave it unchanged.
+random-port:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    current=$(cat .port)
+    port=$current
+    while [[ "$port" == "$current" ]]; do
+        port=$((49152 + RANDOM % 16384))
+    done
+    printf '%s\n' "$port" > .port
+    echo "Saved port $port in .port (was $current)."
+    echo "Restart the server to use http://127.0.0.1:$port"
+
+# Check generated pages, boxes, math, relative paths, and stale-output cleanup.
+test:
+    bash tests/smoke.sh

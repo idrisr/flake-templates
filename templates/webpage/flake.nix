@@ -1,8 +1,8 @@
 {
-  description = "A simple static webpage development server";
+  description = "A Pandoc static site generator and development server";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -12,29 +12,29 @@
       (system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          # Randomly chosen once; keep the URL stable between runs.
-          port = 62744;
-          server = pkgs.writeShellApplication {
-            name = "serve";
-            runtimeInputs = [ pkgs.darkhttpd ];
-            text = ''
-              echo "Serving $PWD at http://127.0.0.1:${toString port}"
-              exec darkhttpd "$PWD" --addr 127.0.0.1 --port ${toString port} --hide-dotfiles
-            '';
-          };
+          builder = pkgs.callPackage ./packages/build-site.nix { };
+          server = pkgs.callPackage ./packages/serve.nix { };
         in
         {
           formatter = pkgs.nixfmt-rfc-style;
 
-          packages.default = server;
+          packages = {
+            default = server;
+            build = builder;
+          };
 
           apps.default = {
             type = "app";
             program = "${server}/bin/serve";
           };
 
+          apps.build = {
+            type = "app";
+            program = "${builder}/bin/build-site";
+          };
+
           devShells.default = pkgs.mkShell {
-            packages = [ server ];
+            packages = [ builder server pkgs.just ];
           };
         }
       );

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="$lang$">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$pagetitle$</title>
+  <script src="$root$theme.js"></script>
+  <link rel="stylesheet" href="$root$style.css">
+$if(highlighting-css)$
+  <style>
+$highlighting-css$
+  </style>
+$endif$
+$if(math)$
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+$endif$
+$if(d3)$
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+$endif$
+$for(scripts)$
+  <script defer src="$root$$scripts$"></script>
+$endfor$
+$for(header-includes)$
+  $header-includes$
+$endfor$
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-name" href="$root$index.html">My site</a>
+      <div class="nav-links">
+        <a href="$root$index.html"$if(home-page)$ aria-current="page"$endif$>Home</a>
+        <a href="$root$definitions.html"$if(definitions-page)$ aria-current="page"$endif$>Definitions</a>
+        <button id="theme-toggle" type="button" hidden>Theme: auto</button>
+      </div>
+    </nav>
+  </header>
+  <div class="page-layout">
+$if(toc)$
+    <aside class="page-sidebar">
+      <nav id="TOC" aria-label="On this page">
+        <h2>On this page</h2>
+$table-of-contents$
+      </nav>
+    </aside>
+$endif$
+    <main id="main" tabindex="-1">
+$if(title)$
+      <header class="page-header">
+        <h1>$title$</h1>
+$if(subtitle)$
+        <p class="subtitle">$subtitle$</p>
+$endif$
+      </header>
+$endif$
+$for(include-before)$
+$include-before$
+$endfor$
+$body$
+$for(include-after)$
+$include-after$
+$endfor$
+    </main>
+  </div>
+</body>
+</html>
